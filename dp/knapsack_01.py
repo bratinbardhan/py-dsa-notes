@@ -1,13 +1,9 @@
 def knapsack(weights, values, cap):
-    n = len(weights)
-    dp = [[0] * (cap + 1) for _ in range(n + 1)]
-    for i in range(1, n + 1):
-        w, val = weights[i - 1], values[i - 1]
-        for c in range(cap + 1):
-            dp[i][c] = dp[i - 1][c]
-            if w <= c:
-                dp[i][c] = max(dp[i][c], dp[i - 1][c - w] + val)
-    return dp[n][cap]
+    dp = [0] * (cap + 1)
+    for w, val in zip(weights, values):
+        for c in range(cap, w - 1, -1):
+            dp[c] = max(dp[c], dp[c - w] + val)
+    return dp[cap]
 
 
 if __name__ == "__main__":
